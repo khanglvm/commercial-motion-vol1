@@ -1,0 +1,9 @@
+deliverables/
+dist/
+raw/
+keyframes/
+qa_frames/
+assets/
+adobe-stock-metadata.csv
+vecteezy-metadata.csv
+.DS_Store

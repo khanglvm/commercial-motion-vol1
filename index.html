@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Commercial Motion Vol 1 | Dark-Glass SaaS and Luxury Studio Backdrops</title>
+  <meta name="description" content="Preview silent 1080p H.264 looping backdrops for SaaS hero sections, Framer, Webflow, Next.js, and vertical product ads.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c0f;
+      --surface: #13151b;
+      --surface-raised: #1a1d26;
+      --border: #262a36;
+      --border-strong: #3a4052;
+      --text: #f3f5f9;
+      --text-muted: #9da5b8;
+      --accent: #e4c078;
+      --accent-hover: #efd296;
+      --accent-ink: #111216;
+      --ssim-bg: #15251e;
+      --ssim-border: #264938;
+      --ssim-text: #8ce2b3;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --max-w: 1180px;
+      --scrollbar-track: #0f1116;
+      --scrollbar-thumb: #3c4254;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      :root {
+        scrollbar-width: auto;
+      }
+      ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.25rem;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-raised);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 0.6rem 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--text-muted);
+      background: #232734;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .btn-ghost[aria-pressed="true"] {
+      color: var(--text);
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    }
+
+    main {
+      padding-block: 2.5rem 4rem;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      max-width: 24ch;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius-sm) + 2px);
+      background: var(--surface);
+    }
+
+    .filter-group .btn {
+      padding: 0.45rem 0.8rem;
+      border-color: transparent;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .clip-card {
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .clip-card[hidden] {
+      display: none;
+    }
+
+    .clip-card > video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      background: #050608;
+      object-fit: cover;
+      aspect-ratio: 16 / 9;
+    }
+
+    .clip-card.is-vertical > video {
+      aspect-ratio: 9 / 16;
+      max-height: 29rem;
+      width: auto;
+      max-width: 100%;
+      margin-inline: auto;
+    }
+
+    @container (min-width: 31rem) {
+      .clip-card.is-vertical:has(> video) {
+        grid-template-columns: minmax(11rem, 14.5rem) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        column-gap: 1.25rem;
+        align-items: start;
+      }
+
+      .clip-card.is-vertical:has(> video) > video {
+        grid-column: 1;
+        grid-row: 1 / 4;
+        width: 100%;
+        max-height: 26rem;
+        margin-inline: 0;
+      }
+
+      .clip-card.is-vertical:has(> video) > header {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .clip-card.is-vertical:has(> video) > dl {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .clip-card.is-vertical:has(> video) > footer {
+        grid-column: 2;
+        grid-row: 3;
+      }
+    }
+
+    .clip-card > header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .clip-card h2 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .ssim-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ssim-text);
+      background: var(--ssim-bg);
+      border: 1px solid var(--ssim-border);
+      border-radius: 6px;
+      padding: 0.22rem 0.55rem;
+      white-space: nowrap;
+    }
+
+    .spec-list {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+      padding-block: 0.75rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .spec-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .spec-item dt {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .spec-item dd {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text);
+    }
+
+    .clip-card > footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .pack-section {
+      margin-top: 3.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-table th {
+      color: var(--text-muted);
+      font-weight: 500;
+      width: 34%;
+    }
+
+    .purchase-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, var(--surface-raised) 0%, var(--surface) 100%);
+    }
+
+    .license-points {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .license-points strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .purchase-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    dialog.lightbox {
+      width: min(94vw, 1040px);
+      max-height: 92vh;
+      margin: auto;
+      padding: 1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lightbox-video {
+      display: block;
+      width: 100%;
+      max-height: 76vh;
+      border-radius: var(--radius-sm);
+      background: #050608;
+      object-fit: contain;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn {
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .gallery-grid,
+      .pack-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">Commercial Motion Vol 1</a>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="LICENSE-COMMERCIAL.txt">License</a>
+        <a class="btn btn-primary" href="https://whop.com/khang-le/" target="_blank" rel="noopener noreferrer">
+          Get buyer pack
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Preview controls">
+      <h1>Dark-glass SaaS and luxury studio motion loops</h1>
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="Filter by aspect ratio">
+          <button type="button" class="btn btn-ghost" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="btn btn-ghost" data-filter="16:9" aria-pressed="false">16:9 Landscape</button>
+          <button type="button" class="btn btn-ghost" data-filter="9:16" aria-pressed="false">9:16 Vertical</button>
+        </div>
+        <button type="button" class="btn" id="toggle-all-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="toggle-all-icon">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+          <span>Pause all</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="gallery-grid" aria-label="Loop previews">
+      <article class="clip-card" data-aspect="16:9">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          width="1920"
+          height="1080"
+          poster="posters/01-obsidian-glass-caustics-1080p_poster_5s.png"
+          aria-label="Obsidian Glass Caustics 16:9 motion loop"
+        >
+          <source src="web/01-obsidian-glass-caustics-1080p-web.mp4" type="video/mp4">
+        </video>
+        <header>
+          <h2>Obsidian Glass Caustics</h2>
+          <span class="ssim-tag">SSIM 0.986</span>
+        </header>
+        <dl class="spec-list">
+          <div class="spec-item">
+            <dt>Format</dt>
+            <dd>16:9, 1920x1080, 24 fps</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Duration and size</dt>
+            <dd>7.83s, 1.85 MB web / master</dd>
+          </div>
+          <div class="spec-item full">
+            <dt>Recommended placement</dt>
+            <dd>AI and SaaS hero sections with left headline space</dd>
+          </div>
+        </dl>
+        <footer>
+          <button type="button" class="btn clip-toggle">Pause</button>
+          <button
+            type="button"
+            class="btn btn-ghost clip-expand"
+            data-title="Obsidian Glass Caustics (1920x1080, SSIM 0.986)"
+            data-src="web/01-obsidian-glass-caustics-1080p-web.mp4"
+            data-poster="posters/01-obsidian-glass-caustics-1080p_poster_5s.png"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            Inspect
+          </button>
+        </footer>
+      </article>
+
+      <article class="clip-card is-vertical" data-aspect="9:16">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          width="1080"
+          height="1920"
+          poster="posters/02-travertine-gold-podium-1080p_poster_5s.png"
+          aria-label="Travertine Gold Podium 9:16 vertical motion loop"
+        >
+          <source src="web/02-travertine-gold-podium-1080p-web.mp4" type="video/mp4">
+        </video>
+        <header>
+          <h2>Travertine Gold Podium</h2>
+          <span class="ssim-tag">SSIM 0.990</span>
+        </header>
+        <dl class="spec-list">
+          <div class="spec-item">
+            <dt>Format</dt>
+            <dd>9:16, 1080x1920, 24 fps</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Duration and size</dt>
+            <dd>7.83s, 1.68 MB web / master</dd>
+          </div>
+          <div class="spec-item full">
+            <dt>Recommended placement</dt>
+            <dd>Vertical skincare, cosmetics, and hardware product ads</dd>
+          </div>
+        </dl>
+        <footer>
+          <button type="button" class="btn clip-toggle">Pause</button>
+          <button
+            type="button"
+            class="btn btn-ghost clip-expand"
+            data-title="Travertine Gold Podium (1080x1920, SSIM 0.990)"
+            data-src="web/02-travertine-gold-podium-1080p-web.mp4"
+            data-poster="posters/02-travertine-gold-podium-1080p_poster_5s.png"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            Inspect
+          </button>
+        </footer>
+      </article>
+
+      <article class="clip-card" data-aspect="16:9">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          loading="lazy"
+          preload="metadata"
+          width="1920"
+          height="1080"
+          poster="posters/03-quantum-fiber-horizon-1080p_poster_5s.png"
+          aria-label="Quantum Fiber Horizon 16:9 motion loop"
+        >
+          <source src="web/03-quantum-fiber-horizon-1080p-web.mp4" type="video/mp4">
+        </video>
+        <header>
+          <h2>Quantum Fiber Horizon</h2>
+          <span class="ssim-tag">SSIM 0.938</span>
+        </header>
+        <dl class="spec-list">
+          <div class="spec-item">
+            <dt>Format</dt>
+            <dd>16:9, 1920x1080, 24 fps</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Duration and size</dt>
+            <dd>7.83s, 3.15 MB web / 4.94 MB master</dd>
+          </div>
+          <div class="spec-item full">
+            <dt>Recommended placement</dt>
+            <dd>Fintech and cybersecurity hero sections with upper headline space</dd>
+          </div>
+        </dl>
+        <footer>
+          <button type="button" class="btn clip-toggle">Pause</button>
+          <button
+            type="button"
+            class="btn btn-ghost clip-expand"
+            data-title="Quantum Fiber Horizon (1920x1080, SSIM 0.938)"
+            data-src="web/03-quantum-fiber-horizon-1080p-web.mp4"
+            data-poster="posters/03-quantum-fiber-horizon-1080p_poster_5s.png"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            Inspect
+          </button>
+        </footer>
+      </article>
+
+      <article class="clip-card" data-aspect="16:9">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          loading="lazy"
+          preload="metadata"
+          width="1920"
+          height="1080"
+          poster="posters/04-ceramic-linen-sunlight-1080p_poster_5s.png"
+          aria-label="Ceramic Linen Sunlight 16:9 motion loop"
+        >
+          <source src="web/04-ceramic-linen-sunlight-1080p-web.mp4" type="video/mp4">
+        </video>
+        <header>
+          <h2>Ceramic Linen Sunlight</h2>
+          <span class="ssim-tag">SSIM 0.971</span>
+        </header>
+        <dl class="spec-list">
+          <div class="spec-item">
+            <dt>Format</dt>
+            <dd>16:9, 1920x1080, 24 fps</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Duration and size</dt>
+            <dd>7.83s, 3.04 MB web / master</dd>
+          </div>
+          <div class="spec-item full">
+            <dt>Recommended placement</dt>
+            <dd>Luxury brand, interior, hospitality, and wellness pages</dd>
+          </div>
+        </dl>
+        <footer>
+          <button type="button" class="btn clip-toggle">Pause</button>
+          <button
+            type="button"
+            class="btn btn-ghost clip-expand"
+            data-title="Ceramic Linen Sunlight (1920x1080, SSIM 0.971)"
+            data-src="web/04-ceramic-linen-sunlight-1080p-web.mp4"
+            data-poster="posters/04-ceramic-linen-sunlight-1080p_poster_5s.png"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            Inspect
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <section class="pack-section" aria-label="Technical specs and purchase">
+      <div class="panel">
+        <h2>Pack delivery specifications</h2>
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>Lossless masters</th>
+              <td>1080p H.264 <code>yuv420p</code>, 24 fps, silent (zero audio streams), <code>+faststart</code> MP4</td>
+            </tr>
+            <tr>
+              <th>Web hero copies</th>
+              <td>Pre-sized between 1.68 MB and 3.15 MB for Framer, Webflow, React, and Next.js</td>
+            </tr>
+            <tr>
+              <th>Poster frames</th>
+              <td>Matching <code>t=5.0s</code> PNG frames for instant first paint before stream start</td>
+            </tr>
+            <tr>
+              <th>Loop verification</th>
+              <td>Frame-closure SSIM measured between 0.9376 and 0.9897 across every loop</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel purchase-panel">
+        <div>
+          <h2>Commercial buyer pack</h2>
+          <ul class="license-points">
+            <li><strong>Perpetual royalty-free license</strong> for websites, SaaS apps, paid ads, and unlimited client projects.</li>
+            <li><strong>Includes lossless masters, web MP4s, and PNG posters</strong> in a single ZIP archive with full license documentation.</li>
+            <li><strong>No raw stock resale</strong> or re-uploading standalone MP4 or PNG files to stock marketplaces.</li>
+          </ul>
+        </div>
+        <div class="purchase-actions">
+          <a class="btn btn-primary" href="https://whop.com/khang-le/" target="_blank" rel="noopener noreferrer">
+            Buy full pack on Whop
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="LICENSE-COMMERCIAL.txt">Read commercial license</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Commercial Motion Vol 1 by Khang Le</span>
+      <div class="footer-links">
+        <a href="https://github.com/khanglvm/commercial-motion-vol1">Repository</a>
+        <a href="LICENSE-COMMERCIAL.txt">Commercial License</a>
+        <a href="https://whop.com/khang-le/" target="_blank" rel="noopener noreferrer">Whop Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="clip-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <h2 class="lightbox-title" id="lightbox-title">Preview</h2>
+      <button type="button" class="btn btn-ghost" id="lightbox-close">Close</button>
+    </div>
+    <video class="lightbox-video" id="lightbox-video" controls loop muted playsinline></video>
+  </dialog>
+
+  <script>
+    (() => {
+      const cards = Array.from(document.querySelectorAll('.clip-card'));
+      const videos = cards.map((card) => card.querySelector('video'));
+      const toggleAllBtn = document.getElementById('toggle-all-btn');
+      const toggleAllLabel = toggleAllBtn.querySelector('span');
+      const toggleAllIcon = document.getElementById('toggle-all-icon');
+      const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+      const lightbox = document.getElementById('clip-lightbox');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxVideo = document.getElementById('lightbox-video');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      const syncCardButton = (card) => {
+        const video = card.querySelector('video');
+        const btn = card.querySelector('.clip-toggle');
+        if (!video || !btn) return;
+        btn.textContent = video.paused ? 'Play' : 'Pause';
+      };
+
+      const syncGlobalButton = () => {
+        const visibleVideos = cards
+          .filter((card) => !card.hidden)
+          .map((card) => card.querySelector('video'))
+          .filter(Boolean);
+        const anyPlaying = visibleVideos.some((video) => !video.paused);
+        toggleAllLabel.textContent = anyPlaying ? 'Pause all' : 'Play all';
+        toggleAllIcon.innerHTML = anyPlaying
+          ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
+          : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+      };
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const syncReducedMotion = (prefersReduced) => {
+        for (const card of cards) {
+          const video = card.querySelector('video');
+          if (!video) continue;
+          if (prefersReduced) {
+            video.removeAttribute('autoplay');
+            video.pause();
+          }
+          syncCardButton(card);
+        }
+        syncGlobalButton();
+      };
+
+      syncReducedMotion(reducedMotionQuery.matches);
+      reducedMotionQuery.addEventListener('change', (event) => {
+        syncReducedMotion(event.matches);
+      });
+
+      const supportsLazyMedia = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
+      if (!supportsLazyMedia && 'IntersectionObserver' in window) {
+        const lazyVideos = document.querySelectorAll('video[loading="lazy"]');
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const video = entry.target;
+              if (video.dataset.poster) {
+                video.poster = video.dataset.poster;
+                delete video.dataset.poster;
+              }
+              if (video.dataset.preload) {
+                video.preload = video.dataset.preload;
+                delete video.dataset.preload;
+              }
+              video.load();
+              if (!reducedMotionQuery.matches && video.hasAttribute('autoplay')) {
+                video.play().catch(() => {});
+              }
+              obs.unobserve(video);
+            }
+          },
+          { rootMargin: '200px 0px' }
+        );
+
+        for (const video of lazyVideos) {
+          if (video.hasAttribute('poster')) {
+            video.dataset.poster = video.getAttribute('poster');
+            video.removeAttribute('poster');
+          }
+          if (video.hasAttribute('preload') && video.getAttribute('preload') !== 'none') {
+            video.dataset.preload = video.getAttribute('preload');
+          }
+          video.preload = 'none';
+          observer.observe(video);
+        }
+      }
+
+      for (const card of cards) {
+        const video = card.querySelector('video');
+        const toggleBtn = card.querySelector('.clip-toggle');
+        const expandBtn = card.querySelector('.clip-expand');
+
+        video.addEventListener('play', () => {
+          syncCardButton(card);
+          syncGlobalButton();
+        });
+
+        video.addEventListener('pause', () => {
+          syncCardButton(card);
+          syncGlobalButton();
+        });
+
+        toggleBtn.addEventListener('click', () => {
+          if (video.paused) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+
+        expandBtn.addEventListener('click', () => {
+          lightboxTitle.textContent = expandBtn.dataset.title || 'Preview';
+          lightboxVideo.poster = expandBtn.dataset.poster || '';
+          lightboxVideo.src = expandBtn.dataset.src || '';
+          lightbox.showModal();
+          if (!reducedMotionQuery.matches) {
+            lightboxVideo.play().catch(() => {});
+          }
+        });
+      }
+
+      toggleAllBtn.addEventListener('click', () => {
+        const visibleVideos = cards
+          .filter((card) => !card.hidden)
+          .map((card) => card.querySelector('video'))
+          .filter(Boolean);
+        const anyPlaying = visibleVideos.some((video) => !video.paused);
+        for (const video of visibleVideos) {
+          if (anyPlaying) {
+            video.pause();
+          } else {
+            video.play().catch(() => {});
+          }
+        }
+        syncGlobalButton();
+      });
+
+      for (const button of filterButtons) {
+        button.addEventListener('click', () => {
+          const target = button.dataset.filter;
+          for (const btn of filterButtons) {
+            btn.setAttribute('aria-pressed', String(btn === button));
+          }
+          for (const card of cards) {
+            const match = target === 'all' || card.dataset.aspect === target;
+            card.hidden = !match;
+            const video = card.querySelector('video');
+            if (!match && video && !video.paused) {
+              video.pause();
+            }
+          }
+          syncGlobalButton();
+        });
+      }
+
+      const closeLightbox = () => {
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute('src');
+        lightboxVideo.load();
+        if (lightbox.open) {
+          lightbox.close();
+        }
+      };
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeLightbox();
+      });
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

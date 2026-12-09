@@ -1,0 +1,26 @@
+COMMERCIAL LICENSE AGREEMENT
+Commercial Motion Vol 1: Dark-Glass SaaS and Luxury Studio Backdrops
+Licensor: Khang Le
+Effective upon purchase of the full Commercial Motion Vol 1 Buyer Pack.
+
+1. Grant of license
+Subject to full payment and compliance with this agreement, the Licensor grants you a non-exclusive, worldwide, perpetual, royalty-free commercial license to use, crop, color-grade, composite, and publish the included video loops and poster frames in personal and commercial projects.
+
+2. Permitted uses
+You may use the assets in:
+- Websites, landing pages, SaaS products, mobile apps, and web templates (including Framer, Webflow, React, and Next.js builds)
+- Paid and organic advertising, social media campaigns, product launch films, and presentations
+- Unlimited client projects delivered to your clients as finished websites, videos, or marketing deliverables
+
+3. Prohibited uses
+You may not:
+- Resell, redistribute, sublicense, share, or make available the raw or minimally modified MP4 or PNG files as standalone stock footage, motion packs, wallpapers, or download libraries
+- Upload any included clip or still frame to stock media marketplaces (including Adobe Stock, Shutterstock, Getty, Pond5, Envato, or Vecteezy)
+- Claim authorship or copyright ownership over the standalone motion files
+- Use the assets to train or fine-tune commercial stock generation datasets for resale
+
+4. Ownership and attribution
+All intellectual property rights in the standalone motion files remain with the Licensor. Attribution is not required for commercial or client projects.
+
+5. Warranty and liability
+The assets are provided "as is" without warranty of any kind. The Licensor's total liability under this agreement will not exceed the amount you paid for the pack.
