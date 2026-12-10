@@ -3,6 +3,7 @@
 Four silent 1080p looping backdrops built for SaaS hero sections, Framer and Webflow sites, Next.js landing pages, and product ads. The pack pairs three 16:9 landscape hero loops with one 9:16 vertical product podium, delivered in both lossless 1080p masters and web-sized MP4 copies with matching 5-second poster frames.
 
 Live preview: [https://khanglvm.github.io/commercial-motion-vol1/](https://khanglvm.github.io/commercial-motion-vol1/)
+Watch 45s showreel (YouTube): [https://youtu.be/d0YjYp349cc](https://youtu.be/d0YjYp349cc)
 Purchase the full buyer pack: [https://whop.com/khang-le/](https://whop.com/khang-le/)
 
 ## Included clips
